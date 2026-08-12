@@ -1,0 +1,32 @@
+<main class="flex min-h-screen flex-col bg-blue-50 md:items-center md:justify-center md:p-6">
+  <div
+    #formCard
+    class="flex w-full max-w-[940px] flex-1 flex-col bg-white md:min-h-[600px] md:flex-none md:flex-row md:rounded-[10px] md:p-4 md:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.13)]"
+  >
+    <app-sidebar />
+
+    <section
+      class="relative flex flex-1 flex-col px-6 pb-28 pt-8 md:px-10 md:py-10 md:pb-10"
+      aria-live="polite"
+    >
+      @if (formService.isSubmitted()) {
+        <app-thank-you />
+      } @else {
+        @switch (formService.currentStep()) {
+          @case (1) {
+            <app-personal-info />
+          }
+          @case (2) {
+            <app-plan-selection />
+          }
+          @case (3) {
+            <app-add-ons />
+          }
+          @case (4) {
+            <app-summary />
+          }
+        }
+      }
+    </section>
+  </div>
+</main>

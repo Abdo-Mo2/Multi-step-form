@@ -1,0 +1,38 @@
+<div appStepEnter class="flex h-full flex-col">
+  <header class="mb-6 md:mb-9" data-animate-item>
+    <h1 class="text-2xl font-bold tracking-[0.5px] text-blue-950 md:text-[32px] md:leading-none">
+      Pick add-ons
+    </h1>
+    <p class="mt-2 text-[15px] leading-relaxed text-grey-500 md:mt-3">
+      Add-ons help enhance your gaming experience.
+    </p>
+  </header>
+
+  <div class="mb-6 flex flex-col gap-3 md:mb-0">
+    @for (addOn of addOns; track addOn[0]) {
+      <label
+        class="flex cursor-pointer items-center justify-between rounded-lg border p-4 transition-colors duration-200 hover:border-purple-600 focus-within:ring-2 focus-within:ring-purple-600 focus-within:ring-offset-2"
+        data-animate-item
+        [class.border-purple-600]="isSelected(addOn[0])"
+        [class.bg-blue-50]="isSelected(addOn[0])"
+        [class.border-purple-200]="!isSelected(addOn[0])"
+      >
+        <div class="flex items-center gap-4">
+          <input
+            type="checkbox"
+            class="h-5 w-5 shrink-0 cursor-pointer accent-purple-600"
+            [checked]="isSelected(addOn[0])"
+            (change)="toggleAddOn(addOn[0])"
+          />
+          <div>
+            <p class="font-bold text-blue-950">{{ addOn[1].label }}</p>
+            <p class="text-sm text-grey-500">{{ addOn[1].description }}</p>
+          </div>
+        </div>
+        <span class="text-sm text-purple-600">{{ getPrice(addOn[0]) }}</span>
+      </label>
+    }
+  </div>
+
+  <app-form-navigation (next)="onNext()" />
+</div>

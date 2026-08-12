@@ -1,0 +1,48 @@
+<div appStepEnter class="flex h-full flex-col">
+  <header class="mb-6 md:mb-9" data-animate-item>
+    <h1 class="text-2xl font-bold tracking-[0.5px] text-blue-950 md:text-[32px] md:leading-none">
+      Finishing up
+    </h1>
+    <p class="mt-2 text-[15px] leading-relaxed text-grey-500 md:mt-3">
+      Double-check everything looks OK before confirming.
+    </p>
+  </header>
+
+  <div class="mb-6 rounded-lg bg-blue-50 p-4 md:mb-0" data-animate-item>
+    <div class="flex items-start justify-between border-b border-purple-200 pb-4">
+      <div>
+        <p class="font-bold text-blue-950">
+          {{ formData().plan ? PLAN_PRICES[formData().plan!].label : '' }}
+          @if (formData().billing === 'yearly') {
+            <span class="font-normal text-grey-500">(Yearly)</span>
+          } @else {
+            <span class="font-normal text-grey-500">(Monthly)</span>
+          }
+        </p>
+        <p class="text-sm text-grey-500">{{ getPlanPrice() }}</p>
+      </div>
+      <button
+        type="button"
+        class="cursor-pointer border-none bg-transparent p-0 text-sm text-grey-500 underline transition-colors duration-200 hover:text-purple-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2"
+        (click)="editPlan()"
+      >
+        Change
+      </button>
+    </div>
+
+    @for (addOnKey of selectedAddOns(); track addOnKey) {
+      <div class="flex items-center justify-between border-b border-purple-200 py-4 last:border-b-0">
+        <p class="text-sm text-grey-500">{{ getAddOnLabel(addOnKey) }}</p>
+      </div>
+    }
+
+    <div class="flex items-center justify-between pt-4">
+      <p class="text-sm text-grey-500">Total (per {{ getTotalSuffix() }})</p>
+      <p class="font-bold text-purple-600">
+        +${{ formService.totalPrice() }}/{{ getTotalSuffix() }}
+      </p>
+    </div>
+  </div>
+
+  <app-form-navigation confirmLabel="Confirm" (next)="onConfirm()" />
+</div>

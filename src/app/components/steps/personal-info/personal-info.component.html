@@ -1,0 +1,91 @@
+<div appStepEnter class="flex h-full flex-col">
+  <header class="mb-6 md:mb-9" data-animate-item>
+    <h1 class="text-2xl font-bold tracking-[0.5px] text-blue-950 md:text-[32px] md:leading-none">
+      Personal info
+    </h1>
+    <p class="mt-2 text-[15px] leading-relaxed text-grey-500 md:mt-3">
+      Please provide your name, email address, and phone number.
+    </p>
+  </header>
+
+  <form class="flex flex-1 flex-col" (ngSubmit)="onNext()" novalidate>
+    <div class="flex flex-col gap-6">
+      <div class="flex flex-col gap-2" data-animate-item>
+        <div class="flex items-center justify-between">
+          <label for="name" class="text-sm font-medium text-blue-950">Name</label>
+          @if (errors()['name']) {
+            <p id="name-error" class="text-sm font-bold text-red-500" role="alert">
+              {{ errors()['name'] }}
+            </p>
+          }
+        </div>
+        <input
+          id="name"
+          type="text"
+          placeholder="e.g. Stephen King"
+          class="w-full rounded-lg border px-4 py-3 text-blue-950 placeholder:text-grey-500 transition-colors duration-200 focus:border-purple-600 focus:outline-none hover:border-blue-950"
+          [class.border-red-500]="errors()['name']"
+          [class.border-purple-200]="!errors()['name']"
+          [ngModel]="personalInfo.name"
+          (ngModelChange)="onFieldChange('name', $event)"
+          name="name"
+          autocomplete="name"
+          [attr.aria-invalid]="!!errors()['name']"
+          [attr.aria-describedby]="errors()['name'] ? 'name-error' : null"
+        />
+      </div>
+
+      <div class="flex flex-col gap-2" data-animate-item>
+        <div class="flex items-center justify-between">
+          <label for="email" class="text-sm font-medium text-blue-950">Email Address</label>
+          @if (errors()['email']) {
+            <p id="email-error" class="text-sm font-bold text-red-500" role="alert">
+              {{ errors()['email'] }}
+            </p>
+          }
+        </div>
+        <input
+          id="email"
+          type="email"
+          placeholder="e.g. stephenking@lorem.com"
+          class="w-full rounded-lg border px-4 py-3 text-blue-950 placeholder:text-grey-500 transition-colors duration-200 focus:border-purple-600 focus:outline-none hover:border-blue-950"
+          [class.border-red-500]="errors()['email']"
+          [class.border-purple-200]="!errors()['email']"
+          [ngModel]="personalInfo.email"
+          (ngModelChange)="onFieldChange('email', $event)"
+          name="email"
+          autocomplete="email"
+          [attr.aria-invalid]="!!errors()['email']"
+          [attr.aria-describedby]="errors()['email'] ? 'email-error' : null"
+        />
+      </div>
+
+      <div class="flex flex-col gap-2" data-animate-item>
+        <div class="flex items-center justify-between">
+          <label for="phone" class="text-sm font-medium text-blue-950">Phone Number</label>
+          @if (errors()['phone']) {
+            <p id="phone-error" class="text-sm font-bold text-red-500" role="alert">
+              {{ errors()['phone'] }}
+            </p>
+          }
+        </div>
+        <input
+          id="phone"
+          type="tel"
+          placeholder="e.g. +1 234 567 890"
+          class="w-full rounded-lg border px-4 py-3 text-blue-950 placeholder:text-grey-500 transition-colors duration-200 focus:border-purple-600 focus:outline-none hover:border-blue-950"
+          [class.border-red-500]="errors()['phone']"
+          [class.border-purple-200]="!errors()['phone']"
+          [ngModel]="personalInfo.phone"
+          (ngModelChange)="onFieldChange('phone', $event)"
+          name="phone"
+          autocomplete="tel"
+          [attr.aria-invalid]="!!errors()['phone']"
+          [attr.aria-describedby]="errors()['phone'] ? 'phone-error' : null"
+        />
+      </div>
+    </div>
+
+    <app-form-navigation (next)="onNext()" />
+  </form>
+</div>

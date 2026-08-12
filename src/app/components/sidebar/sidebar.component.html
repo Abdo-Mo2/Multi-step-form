@@ -1,0 +1,63 @@
+<!-- Desktop sidebar -->
+<aside
+  class="sidebar-desktop hidden w-[274px] shrink-0 flex-col gap-8 rounded-[10px] bg-[url('/assets/images/bg-sidebar-desktop.svg')] bg-cover bg-no-repeat p-8 md:flex md:min-h-[568px]"
+  aria-label="Form progress"
+>
+  @for (step of steps; track step.number) {
+    <div class="flex items-center gap-4">
+      <button
+        type="button"
+        [attr.data-step]="step.number"
+        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-bold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-950 disabled:cursor-default"
+        [class.border-transparent]="formService.currentStep() === step.number || formService.currentStep() > step.number"
+        [class.bg-blue-50]="formService.currentStep() === step.number"
+        [class.text-blue-950]="formService.currentStep() === step.number || formService.currentStep() > step.number"
+        [class.bg-blue-200]="formService.currentStep() > step.number"
+        [class.border-blue-300]="formService.currentStep() < step.number"
+        [class.bg-transparent]="formService.currentStep() < step.number"
+        [class.text-white]="formService.currentStep() < step.number"
+        [class.hover:border-white]="formService.currentStep() < step.number"
+        [disabled]="step.number > formService.maxStepReached()"
+        (click)="formService.goToStep(step.number)"
+        [attr.aria-current]="formService.currentStep() === step.number ? 'step' : null"
+      >
+        {{ step.number }}
+      </button>
+      <div>
+        <p class="text-xs uppercase tracking-[1px] text-blue-200">Step {{ step.number }}</p>
+        <p class="text-sm font-bold uppercase tracking-[1px] text-white">{{ step.title }}</p>
+      </div>
+    </div>
+  }
+</aside>
+
+<!-- Mobile header -->
+<div
+  class="relative h-[172px] w-full shrink-0 bg-[url('/assets/images/bg-sidebar-mobile.svg')] bg-cover bg-no-repeat md:hidden"
+  aria-hidden="true"
+>
+  <ol class="absolute inset-0 flex items-center justify-center gap-4">
+    @for (step of steps; track step.number) {
+      <li>
+        <button
+          type="button"
+          [attr.data-step]="step.number"
+          class="flex h-8 w-8 items-center justify-center rounded-full border text-sm font-bold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-950 disabled:cursor-default"
+          [class.border-transparent]="formService.currentStep() === step.number || formService.currentStep() > step.number"
+          [class.bg-blue-50]="formService.currentStep() === step.number"
+          [class.text-blue-950]="formService.currentStep() === step.number || formService.currentStep() > step.number"
+          [class.bg-blue-200]="formService.currentStep() > step.number"
+          [class.border-blue-300]="formService.currentStep() < step.number"
+          [class.bg-transparent]="formService.currentStep() < step.number"
+          [class.text-white]="formService.currentStep() < step.number"
+          [disabled]="step.number > formService.maxStepReached()"
+          (click)="formService.goToStep(step.number)"
+          [attr.aria-label]="'Step ' + step.number + ': ' + step.title"
+          [attr.aria-current]="formService.currentStep() === step.number ? 'step' : null"
+        >
+          {{ step.number }}
+        </button>
+      </li>
+    }
+  </ol>
+</div>

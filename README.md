@@ -6,7 +6,15 @@ A responsive multi-step subscription form built with **Angular**, **TypeScript**
 
 ## Live demo
 
-[View live site](https://abdo-mo2.github.io/Multi-step-form/)
+After enabling GitHub Pages (see below), the site will be available at:
+[https://abdo-mo2.github.io/Multi-step-form/](https://abdo-mo2.github.io/Multi-step-form/)
+
+### Enable GitHub Pages (one-time setup)
+
+1. Go to **Settings → Pages** in the GitHub repository
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**
+3. Select branch **`gh-pages`**, folder **`/ (root)`**, then click **Save**
+4. Push to `main` or re-run the **Deploy to GitHub Pages** workflow from the Actions tab
 
 ## Features
 
